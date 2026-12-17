@@ -1342,10 +1342,14 @@ For authoring instructions, see [Sub-workflows](../../../user-guide/workflows/su
 
 ### Activity Events
 
-| Parameter                        | Type    | Default | Description                                                               |
-| -------------------------------- | ------- | ------- | ------------------------------------------------------------------------- |
-| `ACTIVITY_EVENTS_ENABLED`        | boolean | `false` | Enable recording of user activity events for audit and analytics purposes |
-| `ACTIVITY_EVENTS_RETENTION_DAYS` | integer | `90`    | Number of days to retain activity event records before automatic cleanup  |
+See [Activity Events Retention](../observability/activity-events-retention.md) for detailed configuration of retention periods per record group and event type.
+
+| Parameter                                      | Type           | Default | Description                                                                                                                           |
+| ---------------------------------------------- | -------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `ACTIVITY_EVENTS_ENABLED`                      | boolean        | `true`  | Enable recording of user activity events for audit and analytics purposes                                                             |
+| `ACTIVITY_EVENTS_RETENTION_DAYS`               | integer        | `90`    | Number of days to retain activity event records before automatic cleanup (global default)                                             |
+| `ACTIVITY_EVENTS_RETENTION_DAYS_BY_DOMAIN`     | dict[str, int] | `{}`    | Retention period in days per record group (budgets, users, projects, platform_settings, marketplace, assistants, hosted_applications) |
+| `ACTIVITY_EVENTS_RETENTION_DAYS_BY_EVENT_TYPE` | dict[str, int] | `{}`    | Retention period in days per event type (for example, USER_LOGIN, USER_LOGOUT); overrides domain and global settings                  |
 
 ### Trigger Engine
 
