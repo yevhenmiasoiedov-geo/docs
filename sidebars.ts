@@ -838,6 +838,7 @@ const sidebars: SidebarsConfig = {
               items: [
                 'admin/configuration/observability/logs-retention',
                 'admin/configuration/observability/metrics-index-rotation',
+                'admin/configuration/observability/activity-events-retention',
               ],
             },
           ],
